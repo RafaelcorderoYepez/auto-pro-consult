@@ -12,7 +12,7 @@ export function Field({
 }: {
   label: string;
   children: React.ReactNode;
-  hint?: string;
+  hint?: string | undefined;
 }) {
   return (
     <div className="space-y-1.5">
@@ -34,8 +34,8 @@ export function TextField({
   label: string;
   value: string;
   onChange: (v: string) => void;
-  placeholder?: string;
-  hint?: string;
+  placeholder?: string | undefined;
+  hint?: string | undefined;
   type?: string;
 }) {
   return (
