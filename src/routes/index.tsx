@@ -57,7 +57,7 @@ function Stepper({ step }: { step: number }) {
               </span>
               <span
                 className={cn(
-                  "hidden whitespace-nowrap sm:inline",
+                  "hidden whitespace-nowrap lg:inline",
                   active ? "font-medium text-foreground" : "text-muted-foreground",
                 )}
               >
