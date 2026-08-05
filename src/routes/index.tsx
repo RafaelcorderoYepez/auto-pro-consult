@@ -18,11 +18,11 @@ export const Route = createFileRoute("/")({
         content:
           "Diagnóstico y propuesta tecnológica a medida para talleres mecánicos en Santiago de Chile: sitio web, agendamiento, órdenes de trabajo y automatización operativa.",
       },
-      { property: "og:title", content: "Consultoría Tecnológica para Talleres Mecánicos" },
+      { property: "og:title", content: "Consultoría Tecnológica para Talleres Mecánicos | Santiago" },
       {
         property: "og:description",
         content:
-          "Complete el diagnóstico en 6 pasos y reciba una propuesta comercial adaptada a su taller en Santiago.",
+          "Diagnóstico y propuesta tecnológica a medida para talleres mecánicos en Santiago de Chile: sitio web, agendamiento, órdenes de trabajo y automatización operativa.",
       },
     ],
   }),

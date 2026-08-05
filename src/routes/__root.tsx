@@ -78,13 +78,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Consultoría Tecnológica para Talleres Mecánicos" },
+      { title: "Consultoría Tecnológica para Talleres Mecánicos | Santiago" },
       {
         name: "description",
-        content: "Diagnóstico, PRD y propuesta comercial para talleres mecánicos en Santiago de Chile.",
+        content: "Diagnóstico y propuesta tecnológica a medida para talleres mecánicos en Santiago de Chile: sitio web, agendamiento, órdenes de trabajo y automatización operativa.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:title", content: "Consultoría Tecnológica para Talleres Mecánicos | Santiago" },
+      { name: "twitter:title", content: "Consultoría Tecnológica para Talleres Mecánicos | Santiago" },
+      { property: "og:description", content: "Diagnóstico y propuesta tecnológica a medida para talleres mecánicos en Santiago de Chile: sitio web, agendamiento, órdenes de trabajo y automatización operativa." },
+      { name: "twitter:description", content: "Diagnóstico y propuesta tecnológica a medida para talleres mecánicos en Santiago de Chile: sitio web, agendamiento, órdenes de trabajo y automatización operativa." },
+      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/843d753a-4dd1-48f3-b650-c882433cb978" },
+      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/attachments/og-images/843d753a-4dd1-48f3-b650-c882433cb978" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
