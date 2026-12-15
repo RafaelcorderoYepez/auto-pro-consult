@@ -1,10 +1,11 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Copy, Download, Mail, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppHeader } from "@/components/AppHeader";
 import { headerButtonClass } from "@/components/survey-kit";
-import { Field, TextField } from "@/components/form-kit";
+import { Field } from "@/components/form-kit";
+import { ConsultantGate, signOutConsultant } from "@/lib/consultant-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -38,17 +39,22 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-const DEMO_EMAIL = "consultor@demo.cl";
-const DEMO_PASS = "consultor123";
-
 function AdminPage() {
-  const [auth, setAuth] = useState(false);
+  const navigate = useNavigate();
+  return (
+    <ConsultantGate onExit={() => navigate({ to: "/" })}>
+      <AdminContent />
+    </ConsultantGate>
+  );
+}
+
+function AdminContent() {
   const [leads, setLeads] = useState<Lead[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
 
   useEffect(() => {
-    if (auth) setLeads(loadLeads());
-  }, [auth]);
+    setLeads(loadLeads());
+  }, []);
 
   const lead = leads.find((l) => l.id === selected) ?? null;
 
@@ -57,8 +63,6 @@ function AdminPage() {
     saveLeads(next);
   };
 
-  if (!auth) return <Login onOk={() => setAuth(true)} />;
-
   return (
     <div className="surface-grid min-h-screen bg-background">
       <AppHeader
@@ -66,7 +70,9 @@ function AdminPage() {
         subtitle="Revisión de diagnósticos de talleres"
         right={
           <Button asChild variant="outline" size="sm" className={headerButtonClass}>
-            <Link to="/">Salir</Link>
+            <Link to="/" onClick={() => void signOutConsultant()}>
+              Salir
+            </Link>
           </Button>
         }
       />
@@ -88,44 +94,6 @@ function AdminPage() {
           />
         )}
       </main>
-    </div>
-  );
-}
-
-function Login({ onOk }: { onOk: () => void }) {
-  const [email, setEmail] = useState("");
-  const [pass, setPass] = useState("");
-  const [err, setErr] = useState("");
-
-  return (
-    <div className="surface-grid flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="surface-elegant w-full max-w-sm p-8">
-        <h1 className="font-display text-2xl font-semibold">Acceso Consultor</h1>
-        <p className="mt-1 text-sm text-muted-foreground">Ingrese sus credenciales para continuar.</p>
-        <form
-          className="mt-6 space-y-4"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (email.trim().toLowerCase() === DEMO_EMAIL && pass === DEMO_PASS) onOk();
-            else setErr("Credenciales inválidas.");
-          }}
-        >
-          <TextField label="Email" type="email" value={email} onChange={setEmail} />
-          <TextField label="Contraseña" type="password" value={pass} onChange={setPass} />
-          {err ? <p className="text-xs text-destructive">{err}</p> : null}
-          <Button type="submit" className="w-full">
-            Ingresar
-          </Button>
-        </form>
-        <p className="mt-4 text-center text-xs text-muted-foreground">
-          Demo: {DEMO_EMAIL} / {DEMO_PASS}
-        </p>
-        <div className="mt-4 text-center">
-          <Link to="/" className="text-xs text-muted-foreground underline">
-            Volver al sitio
-          </Link>
-        </div>
-      </div>
     </div>
   );
 }
