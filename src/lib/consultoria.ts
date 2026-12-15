@@ -117,24 +117,37 @@ export const listOf = (m: Multi): string[] =>
 export const CLP = (n: number) =>
   new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 }).format(n);
 
+const OTHER_PRICE = 500000;
+
 export function defaultPricing(s: Survey): PriceItem[] {
   const items: PriceItem[] = [];
+  const reg = (m: Multi) => m.values.filter((v) => v !== OTROS).length;
+  /** Cada "Otros" marcado es una línea aparte (monto editable en el motor). */
+  const other = (cat: string, m: Multi) => {
+    if (m.values.includes(OTROS))
+      items.push({ label: `Otros (${cat}): ${m.otros.trim() || "sin especificar"}`, amount: OTHER_PRICE });
+  };
   if (s.quiereWeb) {
     items.push({ label: "Sitio corporativo + portal de clientes (base)", amount: 1290000 });
     items.push({ label: "Widget de accesibilidad WCAG 2.1 AA", amount: 180000 });
-    const esp = listOf(s.especialidades).length;
+    const esp = reg(s.especialidades);
     if (esp) items.push({ label: `Fichas de especialidades (${esp})`, amount: esp * 45000 });
-    const ad = listOf(s.addons).length;
+    other("especialidad", s.especialidades);
+    const ad = reg(s.addons);
     if (ad) items.push({ label: `Add-ons del sitio (${ad})`, amount: ad * 240000 });
-    const pg = listOf(s.pagos).length;
+    other("add-on", s.addons);
+    const pg = reg(s.pagos);
     if (pg) items.push({ label: `Integración pasarelas de pago (${pg})`, amount: pg * 190000 });
-    const ia = listOf(s.ia).length;
+    other("pasarela de pago", s.pagos);
+    const ia = reg(s.ia);
     if (ia) items.push({ label: `Módulos de IA y automatización comercial (${ia})`, amount: ia * 320000 });
+    other("módulo IA", s.ia);
   }
   if (s.quiereAutomatizacion) {
     items.push({ label: "Diagnóstico de cuellos de botella y roadmap modular", amount: 390000 });
-    const pr = listOf(s.procesos).length;
+    const pr = reg(s.procesos);
     if (pr) items.push({ label: `Módulos de automatización operativa (${pr})`, amount: pr * 420000 });
+    other("automatización", s.procesos);
   }
   return items;
 }
