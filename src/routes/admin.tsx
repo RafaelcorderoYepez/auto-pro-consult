@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Copy, Download, Mail, Plus, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppHeader } from "@/components/AppHeader";
+import { headerButtonClass } from "@/components/survey-kit";
 import { Field, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -64,7 +65,7 @@ function AdminPage() {
         title="Panel Consultor"
         subtitle="Revisión de diagnósticos de talleres"
         right={
-          <Button asChild variant="secondary" size="sm">
+          <Button asChild variant="outline" size="sm" className={headerButtonClass}>
             <Link to="/">Salir</Link>
           </Button>
         }

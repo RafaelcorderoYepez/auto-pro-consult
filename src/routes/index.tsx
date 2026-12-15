@@ -2,12 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Cog, Globe } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
+import { SurveyStepper, headerButtonClass } from "@/components/survey-kit";
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { addLead, emptySurvey, OPCIONES, type Survey } from "@/lib/consultoria";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,42 +39,7 @@ const PASOS = [
 ];
 
 function Stepper({ step }: { step: number }) {
-  return (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between gap-2 overflow-x-auto text-sm">
-        {PASOS.map((p, i) => {
-          const n = i + 1;
-          const active = n === step;
-          return (
-            <div key={p} className="flex shrink-0 items-center gap-2">
-              <span
-                className={cn(
-                  "grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-semibold",
-                  active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground",
-                )}
-              >
-                {n}
-              </span>
-              <span
-                className={cn(
-                  "hidden whitespace-nowrap lg:inline",
-                  active ? "font-medium text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {p}
-              </span>
-            </div>
-          );
-        })}
-      </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
-        <div
-          className="h-full bg-primary transition-all duration-300"
-          style={{ width: `${(step / PASOS.length) * 100}%` }}
-        />
-      </div>
-    </div>
-  );
+  return <SurveyStepper steps={PASOS} current={step - 1} />;
 }
 
 function Toggle({
@@ -142,7 +107,7 @@ function SurveyPage() {
         title="Consultoría Tecnológica"
         subtitle="Para Talleres Mecánicos"
         right={
-          <Button asChild variant="secondary" size="sm">
+          <Button asChild variant="outline" size="sm" className={headerButtonClass}>
             <Link to="/admin">Admin</Link>
           </Button>
         }
@@ -168,10 +133,6 @@ function SurveyPage() {
             <Stepper step={step} />
 
             <div className="surface-elegant mt-6 p-6 sm:p-8">
-              <p className="text-xs font-medium uppercase tracking-wider text-primary">
-                Paso {step} de 6 · {PASOS[step - 1]}
-              </p>
-
               {step === 1 && (
                 <StepBody title="Información de contacto">
                   <TextField
