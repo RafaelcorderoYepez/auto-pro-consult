@@ -55,7 +55,7 @@ export const emptySurvey = (): Survey => ({
   razonSocial: "",
   direccion: "",
   telefono: "",
-  horario: "",
+  horario: "Lun a Vie 09:00–20:00 · Sáb 10:00–14:00",
   publico: emptyMulti(),
   quiereWeb: true,
   tieneDominio: "no",

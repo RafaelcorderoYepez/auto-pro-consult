@@ -2,11 +2,10 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Cog, Globe } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
-import { SurveyStepper, headerButtonClass } from "@/components/survey-kit";
+import { OptionPicker, SurveyHero, SurveyStepper, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
 import { addLead, emptySurvey, OPCIONES, type Survey } from "@/lib/consultoria";
 
 export const Route = createFileRoute("/")({
@@ -40,33 +39,6 @@ const PASOS = [
 
 function Stepper({ step }: { step: number }) {
   return <SurveyStepper steps={PASOS} current={step - 1} />;
-}
-
-function Toggle({
-  icon,
-  title,
-  subtitle,
-  checked,
-  onChange,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  subtitle: string;
-  checked: boolean;
-  onChange: (v: boolean) => void;
-}) {
-  return (
-    <div className="flex items-start gap-4 rounded-xl border border-border bg-muted/40 p-4">
-      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground">
-        {icon}
-      </div>
-      <div className="min-w-0 flex-1">
-        <p className="font-medium">{title}</p>
-        <p className="mt-1 text-xs text-muted-foreground">{subtitle}</p>
-      </div>
-      <Switch checked={checked} onCheckedChange={onChange} className="mt-1 shrink-0" />
-    </div>
-  );
 }
 
 function SurveyPage() {
@@ -130,7 +102,13 @@ function SurveyPage() {
           </div>
         ) : (
           <>
-            <Stepper step={step} />
+            <SurveyHero
+              title="Diagnóstico tecnológico de su taller"
+              subtitle={heroSubtitle(6, "taller mecánico")}
+            />
+            <div className="mt-8">
+              <Stepper step={step} />
+            </div>
 
             <div className="surface-elegant mt-6 p-6 sm:p-8">
               {step === 1 && (
@@ -188,8 +166,8 @@ function SurveyPage() {
                     value={s.publico}
                     onChange={(v) => set("publico", v)}
                   />
-                  <Toggle
-                    icon={<Globe className="h-5 w-5" />}
+                  <ToggleRow
+                    icon={<Globe className="size-5" />}
                     title="Solicitar sitio web y portal de clientes"
                     subtitle="Sitio corporativo completo con agendamiento, Google Maps, WhatsApp, cotizador online y widget de accesibilidad WCAG 2.1 AA"
                     checked={s.quiereWeb}
@@ -201,18 +179,11 @@ function SurveyPage() {
               {step === 3 && (
                 <StepBody title="Presencia digital">
                   <Field label="¿Tiene dominio propio?">
-                    <div className="flex gap-2">
-                      {(["si", "no"] as const).map((o) => (
-                        <Button
-                          key={o}
-                          type="button"
-                          variant={s.tieneDominio === o ? "default" : "outline"}
-                          onClick={() => set("tieneDominio", o)}
-                        >
-                          {o === "si" ? "Sí" : "No"}
-                        </Button>
-                      ))}
-                    </div>
+                    <OptionPicker
+                      options={["Sí", "No"]}
+                      value={s.tieneDominio === "si" ? "Sí" : "No"}
+                      onChange={(v) => set("tieneDominio", v === "Sí" ? "si" : "no")}
+                    />
                   </Field>
                   {s.tieneDominio === "si" && (
                     <Field label="Dominio">
@@ -283,8 +254,8 @@ function SurveyPage() {
 
               {step === 6 && (
                 <StepBody title="Automatización operativa y gestión de taller">
-                  <Toggle
-                    icon={<Cog className="h-5 w-5" />}
+                  <ToggleRow
+                    icon={<Cog className="size-5" />}
                     title="Solicitar Automatización Operativa y Control de Taller"
                     subtitle="Diagnóstico de cuellos de botella en bodega, tiempos de entrega y roadmap modular"
                     checked={s.quiereAutomatizacion}

@@ -1,9 +1,8 @@
-import { Check } from "lucide-react";
+import { ChoiceCard, OptionGrid, OptionPicker } from "@/components/survey-kit";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { OTROS, type Multi } from "@/lib/consultoria";
-import { cn } from "@/lib/utils";
 
 export function Field({
   label,
@@ -45,39 +44,6 @@ export function TextField({
   );
 }
 
-export function OptionButton({
-  active,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={cn(
-        "flex w-full items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm transition-colors",
-        active
-          ? "border-primary bg-accent text-accent-foreground"
-          : "border-border bg-card hover:bg-muted/60",
-      )}
-    >
-      <span
-        className={cn(
-          "grid h-5 w-5 shrink-0 place-items-center rounded-md border",
-          active ? "border-primary bg-primary text-primary-foreground" : "border-border",
-        )}
-      >
-        {active ? <Check className="h-3.5 w-3.5" /> : null}
-      </span>
-      <span className="min-w-0">{label}</span>
-    </button>
-  );
-}
-
 export function MultiSelect({
   label,
   options,
@@ -105,11 +71,20 @@ export function MultiSelect({
   return (
     <div className="space-y-2">
       <Label className="text-sm font-medium">{label}</Label>
-      <div className="grid gap-2 sm:grid-cols-2">
-        {all.map((opt) => (
-          <OptionButton key={opt} label={opt} active={value.values.includes(opt)} onClick={() => toggle(opt)} />
-        ))}
-      </div>
+      {single ? (
+        <OptionGrid cols={3}>
+          {all.map((opt) => (
+            <ChoiceCard key={opt} label={opt} active={value.values.includes(opt)} onClick={() => toggle(opt)} />
+          ))}
+        </OptionGrid>
+      ) : (
+        <OptionPicker
+          options={all}
+          value={value.values}
+          onChange={(vals: string[]) => onChange({ ...value, values: vals })}
+          multiple
+        />
+      )}
       {value.values.includes(OTROS) ? (
         <Textarea
           value={value.otros}
