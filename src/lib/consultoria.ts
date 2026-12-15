@@ -1,3 +1,5 @@
+import { submitLead } from "@/lib/lead-sync";
+
 export type Multi = { values: string[]; otros: string };
 
 export type Survey = {
@@ -185,5 +187,16 @@ export function addLead(survey: Survey): Lead {
   };
   const leads = [lead, ...loadLeads()];
   saveLeads(leads);
+  submitLead({
+    sector: "talleres",
+    source: "auto-pro-consult",
+    contact_name: survey.contactoNombre,
+    company_name: survey.taller,
+    email: survey.contactoEmail,
+    phone: survey.contactoTelefono,
+    wants_website: survey.quiereWeb,
+    wants_automation: survey.quiereAutomatizacion,
+    answers: survey,
+  });
   return lead;
 }
