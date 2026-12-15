@@ -267,7 +267,7 @@ function Detail({
           <Button variant="outline" onClick={() => onSave(draft)}>
             <Save className="mr-2 h-4 w-4" /> Guardar
           </Button>
-          <Button variant="outline" onClick={() => downloadPdf(current.title, current.md)}>
+          <Button variant="outline" onClick={() => downloadPdf(current.title, current.md, draft.survey.taller)}>
             <Download className="mr-2 h-4 w-4" /> Descargar .PDF
           </Button>
           <Button onClick={enviar}>

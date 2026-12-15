@@ -1,3 +1,4 @@
+import { printProposal } from "@/lib/proposal-document";
 import { CLP, listOf, type Lead } from "./consultoria";
 
 const bullets = (items: string[]) => (items.length ? items.map((i) => `- ${i}`).join("\n") : "- No aplica");
@@ -160,14 +161,6 @@ ${lead.condicionesPago}
 _Documento confidencial. Su contenido no debe reproducirse sin autorización expresa._`;
 }
 
-export function downloadPdf(title: string, markdown: string) {
-  const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><title>${title}</title>
-  <style>body{font-family:ui-sans-serif,system-ui,sans-serif;max-width:800px;margin:40px auto;padding:0 24px;color:#1c1c1e;line-height:1.55}
-  pre{white-space:pre-wrap;font-family:inherit;font-size:13px}</style></head>
-  <body><pre>${markdown.replace(/[<>&]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;" })[c] as string)}</pre>
-  <script>window.onload=()=>window.print()<\/script></body></html>`;
-  const w = window.open("", "_blank");
-  if (!w) return;
-  w.document.write(html);
-  w.document.close();
+export function downloadPdf(title: string, markdown: string, clientName?: string) {
+  printProposal({ title, markdown, sector: "talleres", ...(clientName ? { clientName } : {}) });
 }
