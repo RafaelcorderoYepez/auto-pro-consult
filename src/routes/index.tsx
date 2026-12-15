@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Cog, Globe } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
-import { OptionPicker, SurveyHero, SurveyStepper, TextArea, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
+import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, SurveyHero, SurveyStepper, TextArea, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -215,13 +215,9 @@ function SurveyPage() {
                     onChange={(m) => set("tono", m.values[0] ?? "")}
                     single
                   />
-                  <TextField
-                    label="Preferencia de colores / Paleta"
-                    value={s.paleta}
-                    onChange={(v) => set("paleta", v)}
-                    placeholder="Ej: Azul acero y Gris grafito"
-                    hint="Indique colores o referencias visuales de su marca."
-                  />
+                  <Field label="Preferencia de colores / Paleta" hint="Elija una paleta o describa su propia combinación">
+                    <OptionPicker options={PALETTE_PRESETS} value={s.paleta} onChange={(v) => set("paleta", v)} custom={PALETTE_CUSTOM_LABEL} />
+                  </Field>
                 </StepBody>
               )}
 

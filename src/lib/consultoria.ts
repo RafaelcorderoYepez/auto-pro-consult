@@ -81,7 +81,7 @@ export const OPCIONES = {
     "Vehículos de altas prestaciones / Deportivos",
     "Vehículos eléctricos e híbridos",
   ],
-  tono: ["Industrial / Robusto", "Moderno / Tecnológico", "Cercano / Confiable"],
+  tono: ["Tradicional / Formal", "Moderno / Cercano", "Técnico / Experto", "Cálido / Consultivo"],
   especialidades: [
     "Mecánica General y Mantención Preventiva",
     "Diagnóstico Electrónico Avanzado y Scanner",
