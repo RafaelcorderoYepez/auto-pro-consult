@@ -13,6 +13,8 @@ export type Survey = {
   direccion: string;
   telefono: string;
   horario: string;
+  /** Propuesta de valor / concepto del negocio (entra al PRD del sitio). */
+  propuestaValor: string;
   publico: Multi;
   quiereWeb: boolean;
   // Paso 3
@@ -56,6 +58,7 @@ export const emptySurvey = (): Survey => ({
   direccion: "",
   telefono: "",
   horario: "Lun a Vie 09:00–20:00 · Sáb 10:00–14:00",
+  propuestaValor: "",
   publico: emptyMulti(),
   quiereWeb: true,
   tieneDominio: "no",

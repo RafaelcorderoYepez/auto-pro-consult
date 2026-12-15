@@ -12,6 +12,7 @@ export function websitePRD(lead: Lead): string {
 - Razón social: ${s.razonSocial || "—"}
 - Dirección: ${s.direccion || "—"}
 - Horario: ${s.horario || "—"}
+- Propuesta de valor / concepto: ${s.propuestaValor || "—"}
 - Teléfono: ${s.telefono || "—"}
 - Email empresa: ${s.emailEmpresa || s.contactoEmail}
 - Dominio: ${s.tieneDominio === "si" ? s.dominio || "por confirmar" : "Se debe adquirir dominio .cl"}

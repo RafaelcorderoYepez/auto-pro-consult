@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Cog, Globe } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
-import { OptionPicker, SurveyHero, SurveyStepper, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
+import { OptionPicker, SurveyHero, SurveyStepper, TextArea, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -160,6 +160,14 @@ function SurveyPage() {
                     onChange={(v) => set("horario", v)}
                     placeholder="Lun a Vie 08:30–18:30, Sáb 09:00–14:00"
                   />
+                  <Field label="Propuesta de valor / concepto">
+                    <TextArea
+                      rows={3}
+                      value={s.propuestaValor}
+                      onChange={(e) => set("propuestaValor", e.target.value)}
+                      placeholder="Ej.: Mantención rápida y transparente, con presupuesto por WhatsApp y garantía escrita"
+                    />
+                  </Field>
                   <MultiSelect
                     label="Público objetivo"
                     options={OPCIONES.publico}
