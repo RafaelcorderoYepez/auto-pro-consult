@@ -83,6 +83,7 @@ export function MultiSelect({
           value={value.values}
           onChange={(vals: string[]) => onChange({ ...value, values: vals })}
           multiple
+          other={false}
         />
       )}
       {value.values.includes(OTROS) ? (
