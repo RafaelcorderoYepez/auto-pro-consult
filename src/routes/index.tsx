@@ -1,8 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowLeft, CheckCircle2, Cog, Globe } from "lucide-react";
 import { AppHeader } from "@/components/AppHeader";
-import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, SurveyHero, SurveyStepper, TextArea, ToggleRow, headerButtonClass, heroSubtitle } from "@/components/survey-kit";
+import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, SurveyHero, SurveyStepper, TextArea, ToggleRow, heroSubtitle } from "@/components/survey-kit";
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -78,11 +78,6 @@ function SurveyPage() {
       <AppHeader
         title="Consultoría Tecnológica"
         subtitle="Para Talleres Mecánicos"
-        right={
-          <Button asChild variant="outline" size="sm" className={headerButtonClass}>
-            <Link to="/admin">Admin</Link>
-          </Button>
-        }
       />
 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
