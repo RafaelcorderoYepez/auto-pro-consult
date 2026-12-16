@@ -203,13 +203,9 @@ function SurveyPage() {
                     onChange={(v) => set("emailEmpresa", v)}
                     placeholder="contacto@mitaller.cl"
                   />
-                  <MultiSelect
-                    label="Tono de la marca"
-                    options={OPCIONES.tono}
-                    value={{ values: s.tono ? [s.tono] : [], otros: "" }}
-                    onChange={(m) => set("tono", m.values[0] ?? "")}
-                    single
-                  />
+                  <Field label="Tono de la marca">
+                    <OptionPicker options={OPCIONES.tono} value={s.tono} onChange={(v) => set("tono", v)} />
+                  </Field>
                   <Field label="Preferencia de colores / Paleta" hint="Elija una paleta o describa su propia combinación">
                     <OptionPicker options={PALETTE_PRESETS} value={s.paleta} onChange={(v) => set("paleta", v)} custom={PALETTE_CUSTOM_LABEL} />
                   </Field>
