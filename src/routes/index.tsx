@@ -57,8 +57,16 @@ function SurveyPage() {
       toast.error("Ingrese el nombre del taller.");
       return;
     }
+    if (step === 2 && s.publico.values.length === 0) {
+      toast.error("Seleccione al menos un público objetivo.");
+      return;
+    }
     if (step === 3 && !s.tono) {
       toast.error("Seleccione el tono de marca.");
+      return;
+    }
+    if (step === 3 && !s.paleta.trim()) {
+      toast.error("Elija una paleta de colores o escriba su combinación.");
       return;
     }
     if (step === 3 && s.tieneDominio === "si" && !s.dominio.trim()) {
