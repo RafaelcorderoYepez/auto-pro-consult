@@ -6,6 +6,7 @@ import { OptionPicker, PALETTE_CUSTOM_LABEL, PALETTE_PRESETS, SurveyHero, Survey
 import { Field, MultiSelect, TextField } from "@/components/form-kit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 import { addLead, emptySurvey, OPCIONES, type Survey } from "@/lib/consultoria";
 
 export const Route = createFileRoute("/")({
@@ -37,10 +38,6 @@ const PASOS = [
   "Automatización",
 ];
 
-function Stepper({ step }: { step: number }) {
-  return <SurveyStepper steps={PASOS} current={step - 1} />;
-}
-
 function SurveyPage() {
   const [step, setStep] = useState(1);
   const [s, setS] = useState<Survey>(emptySurvey);
@@ -48,7 +45,18 @@ function SurveyPage() {
 
   const set = <K extends keyof Survey>(k: K, v: Survey[K]) => setS((p) => ({ ...p, [k]: v }));
 
+  // Sin sitio web se omiten los pasos 3 a 5: el stepper y el subtítulo muestran solo los visibles.
+  const visibleSteps = s.quiereWeb ? [1, 2, 3, 4, 5, 6] : [1, 2, 6];
+
   const next = () => {
+    if (step === 1 && (!s.contactoNombre.trim() || !/\S+@\S+\.\S+/.test(s.contactoEmail))) {
+      toast.error("Complete el nombre y un email de contacto válido.");
+      return;
+    }
+    if (step === 2 && !s.taller.trim()) {
+      toast.error("Ingrese el nombre del taller.");
+      return;
+    }
     let n = step + 1;
     if (!s.quiereWeb) while (n >= 3 && n <= 5) n++;
     setStep(Math.min(n, 6));
@@ -99,10 +107,10 @@ function SurveyPage() {
           <>
             <SurveyHero
               title="Diagnóstico tecnológico de su taller"
-              subtitle={heroSubtitle(6, "taller mecánico")}
+              subtitle={heroSubtitle(visibleSteps.length, "taller mecánico")}
             />
             <div className="mt-8">
-              <Stepper step={step} />
+              <SurveyStepper steps={visibleSteps.map((n) => PASOS[n - 1] ?? "")} current={Math.max(0, visibleSteps.indexOf(step))} />
             </div>
 
             <div className="surface-elegant mt-6 p-6 sm:p-8">
