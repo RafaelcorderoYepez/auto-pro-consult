@@ -57,6 +57,10 @@ function SurveyPage() {
       toast.error("Ingrese el nombre del taller.");
       return;
     }
+    if (step === 3 && !s.tono) {
+      toast.error("Seleccione el tono de marca.");
+      return;
+    }
     if (step === 3 && s.tieneDominio === "si" && !s.dominio.trim()) {
       toast.error("Indique el dominio actual.");
       return;
