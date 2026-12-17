@@ -57,6 +57,10 @@ function SurveyPage() {
       toast.error("Ingrese el nombre del taller.");
       return;
     }
+    if (step === 3 && s.tieneDominio === "si" && !s.dominio.trim()) {
+      toast.error("Indique el dominio actual.");
+      return;
+    }
     let n = step + 1;
     if (!s.quiereWeb) while (n >= 3 && n <= 5) n++;
     setStep(Math.min(n, 6));
